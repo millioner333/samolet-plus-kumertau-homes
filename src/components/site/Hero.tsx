@@ -1,7 +1,7 @@
 import { ArrowRight, MapPin, Pause, Phone, Play, Plane } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import motion from "@/assets/agent-living-portrait.mp4.asset.json";
+import motion from "@/assets/agent-portrait-smile.mp4.asset.json";
 import portrait from "@/assets/agent-portrait.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
