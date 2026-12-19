@@ -24,14 +24,14 @@ export function Footer() {
   const link = "cursor-pointer text-left text-sm text-ink-muted underline-offset-4 hover:text-ink-foreground hover:underline";
 
   return (
-    <footer className="bg-ink text-ink-foreground">
+    <footer className="border-t border-border bg-ink text-ink-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr]">
         <div className="space-y-4">
           <Logo />
           <p className="max-w-sm text-sm text-ink-muted">{t.footer.about}</p>
         </div>
         <div className="space-y-3">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-ink-muted">{t.contacts.title}</h2>
+          <h2 className="font-sans text-sm font-bold uppercase tracking-widest text-sun">{t.contacts.title}</h2>
           <ul className="space-y-3 text-sm">
             <li className="flex items-start gap-3">
               <Phone className="mt-0.5 size-4 shrink-0 text-sun" />
@@ -55,7 +55,7 @@ export function Footer() {
           </ul>
         </div>
         <div className="space-y-3">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-ink-muted">{t.footer.docs}</h2>
+          <h2 className="font-sans text-sm font-bold uppercase tracking-widest text-sun">{t.footer.docs}</h2>
           <ul className="flex flex-col items-start gap-3">
             <li>
               <Link to="/privacy" className={link}>

@@ -18,6 +18,20 @@ const CONSENT_COUNTRIES =
 let consentRegion: Promise<boolean> | undefined;
 const unsaved: Partial<Record<Purpose, Choice>> = {};
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    consentAskEverywhere?: boolean;
+  }
+  interface Navigator {
+    globalPrivacyControl?: boolean;
+  }
+}
+
+function isChoice(value: unknown): value is Choice {
+  return value === "granted" || value === "denied";
+}
+
 function isPurpose(purpose: string): purpose is Purpose {
   return Object.prototype.hasOwnProperty.call(PURPOSES, purpose);
 }
@@ -27,15 +41,12 @@ function keyOf(purpose: Purpose): string {
 }
 
 function gtag(...args: unknown[]) {
-  (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.(...args);
+  window.gtag?.(...args);
 }
 
 // Set by the Consent Mode defaults head script.
 function askEverywhere(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    (window as unknown as { consentAskEverywhere?: boolean }).consentAskEverywhere === true
-  );
+  return typeof window !== "undefined" && window.consentAskEverywhere === true;
 }
 
 function isConsentRequiredRegion(): Promise<boolean> {
@@ -66,10 +77,12 @@ function storedAnswer(purpose: Purpose): { choice: Choice; stale: boolean } | nu
   const pending = unsaved[purpose];
   if (pending) return { choice: pending, stale: false };
   try {
-    const saved = JSON.parse(localStorage.getItem(keyOf(purpose)) ?? "null");
-    const choice = saved?.choice;
-    if ((choice !== "granted" && choice !== "denied") || typeof saved.at !== "number") return null;
-    return { choice, stale: Date.now() - saved.at >= MAX_AGE_DAYS[choice as Choice] * DAY_MS };
+    const saved: unknown = JSON.parse(localStorage.getItem(keyOf(purpose)) ?? "null");
+    if (typeof saved !== "object" || saved === null || !("choice" in saved) || !("at" in saved))
+      return null;
+    const { choice, at } = saved;
+    if (!isChoice(choice) || typeof at !== "number") return null;
+    return { choice, stale: Date.now() - at >= MAX_AGE_DAYS[choice] * DAY_MS };
   } catch {
     return null;
   }
@@ -82,10 +95,7 @@ function storedChoice(purpose: Purpose): Choice | null {
 }
 
 function globalPrivacyControl(): boolean {
-  return (
-    typeof navigator !== "undefined" &&
-    (navigator as unknown as { globalPrivacyControl?: boolean }).globalPrivacyControl === true
-  );
+  return typeof navigator !== "undefined" && navigator.globalPrivacyControl === true;
 }
 
 export function readChoice(purpose: Purpose): Choice | null {
@@ -104,7 +114,11 @@ export function applySignals(purpose: Purpose, choice: Choice) {
   if (!isPurpose(purpose)) return;
   if (globalPrivacyControl()) choice = "denied";
   if (purpose === "advertising" && choice === "denied") gtag("set", "user_data", null);
-  gtag("consent", "update", Object.fromEntries(PURPOSES[purpose].map((signal) => [signal, choice])));
+  gtag(
+    "consent",
+    "update",
+    Object.fromEntries(PURPOSES[purpose].map((signal) => [signal, choice])),
+  );
 }
 
 function restoreChoices(purposes: Purpose[]) {
@@ -123,12 +137,13 @@ function restoreChoices(purposes: Purpose[]) {
 
 /** Persists only the purposes passed, so one answer never stands in for another. */
 export function saveChoices(choices: Partial<Record<Purpose, Choice>>) {
-  for (const [purpose, choice] of Object.entries(choices) as [Purpose, Choice][]) {
+  for (const [purpose, choice] of Object.entries(choices)) {
     if (!isPurpose(purpose)) continue;
     try {
       localStorage.setItem(keyOf(purpose), JSON.stringify({ choice, at: Date.now() }));
       // Code from before the per-purpose answers still reads the legacy key, so a refusal reaches it too.
-      if (choice === "denied" && localStorage.getItem(LEGACY_KEY) !== null) localStorage.setItem(LEGACY_KEY, "denied");
+      if (choice === "denied" && localStorage.getItem(LEGACY_KEY) !== null)
+        localStorage.setItem(LEGACY_KEY, "denied");
       delete unsaved[purpose];
     } catch {
       unsaved[purpose] = choice;
@@ -140,15 +155,19 @@ export function saveChoices(choices: Partial<Record<Purpose, Choice>>) {
 
 export async function needsAnswer(purposes: Purpose[]): Promise<boolean> {
   const required = await isConsentRequiredRegion();
-  return required && !globalPrivacyControl() && purposes.some((purpose) => storedAnswer(purpose)?.stale ?? true);
+  return (
+    required &&
+    !globalPrivacyControl() &&
+    purposes.some((purpose) => storedAnswer(purpose)?.stale ?? true)
+  );
 }
 
 /** Fires on changes from this tab and from other tabs. */
 export function onConsentChange(listener: () => void): () => void {
   const onStorage = (event: StorageEvent) => {
-    const changed = (Object.keys(PURPOSES) as Purpose[]).filter(
-      (purpose) => event.key === null || keyOf(purpose) === event.key,
-    );
+    const changed = Object.keys(PURPOSES)
+      .filter(isPurpose)
+      .filter((purpose) => event.key === null || keyOf(purpose) === event.key);
     if (changed.length === 0) return;
     for (const purpose of changed) delete unsaved[purpose];
     restoreChoices(changed);

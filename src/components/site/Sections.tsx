@@ -27,8 +27,8 @@ const WHY_ICONS: LucideIcon[] = [Compass, Handshake, ShieldCheck, UserCheck];
 function Heading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
     <div className="max-w-2xl">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">{title}</h2>
+      <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">{eyebrow}</p>
+      <h2 className="mt-3 text-4xl font-medium sm:text-5xl">{title}</h2>
       {text ? <p className="mt-4 text-lg text-muted-foreground">{text}</p> : null}
     </div>
   );
@@ -45,7 +45,7 @@ export function Services() {
           return (
             <li
               key={item.title}
-              className="group rounded-3xl border border-border bg-card p-7 shadow-card transition-transform duration-300 hover:-translate-y-1"
+              className="group rounded-3xl border border-border bg-card p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:border-primary/40"
             >
               <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-gradient-primary text-primary-foreground">
                 <Icon className="size-5" />
@@ -92,7 +92,7 @@ export function Process() {
       <ol className="mt-12 grid gap-6 md:grid-cols-4">
         {t.process.steps.map((step, index) => (
           <li key={step.title} className="relative rounded-3xl border border-border bg-card p-6">
-            <span className="font-display text-5xl font-extrabold text-primary/20">{String(index + 1).padStart(2, "0")}</span>
+            <span className="font-display text-6xl font-medium italic text-primary/60">{String(index + 1).padStart(2, "0")}</span>
             <h3 className="mt-3 text-lg font-bold">{step.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{step.text}</p>
           </li>
@@ -105,11 +105,11 @@ export function Process() {
 export function Booking() {
   const { t } = useI18n();
   return (
-    <section id="booking" className="bg-ink bg-hero text-ink-foreground">
+    <section id="booking" className="border-t border-border bg-ink bg-hero text-ink-foreground">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-sun">{t.booking.eyebrow}</p>
-          <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">{t.booking.title}</h2>
+          <h2 className="mt-3 text-4xl font-medium sm:text-5xl">{t.booking.title}</h2>
           <p className="mt-4 text-lg text-ink-muted">{t.booking.text}</p>
 
           <div id="contacts" className="mt-10 space-y-5">

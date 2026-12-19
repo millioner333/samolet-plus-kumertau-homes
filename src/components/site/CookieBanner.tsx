@@ -104,13 +104,13 @@ export function CookieBanner() {
         aria-labelledby="cookie-title"
         className={cn(
           "max-h-[90vh] w-full overflow-y-auto bg-card p-6 text-card-foreground shadow-elegant outline-hidden sm:p-7",
-          modal ? "max-w-lg rounded-3xl" : "border-t border-border",
+          modal ? "max-w-lg rounded-3xl border border-border" : "border-t border-border",
         )}
       >
         <div className={cn(!modal && "mx-auto max-w-3xl")}>
           {view === "main" ? (
             <>
-              <h2 id="cookie-title" className="text-lg font-bold">
+              <h2 id="cookie-title" className="font-sans text-lg font-bold">
                 {t.cookie.title}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -133,7 +133,7 @@ export function CookieBanner() {
             </>
           ) : (
             <>
-              <h2 id="cookie-title" className="text-lg font-bold">
+              <h2 id="cookie-title" className="font-sans text-lg font-bold">
                 {t.cookie.settingsTitle}
               </h2>
               {gpc ? <p className="mt-2 text-sm text-muted-foreground">{t.cookie.gpc}</p> : null}

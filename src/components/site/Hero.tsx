@@ -34,24 +34,21 @@ export function Hero() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-ink bg-hero text-ink-foreground">
+    <section className="relative overflow-hidden bg-background bg-hero text-foreground">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
         <Plane className="animate-fly absolute left-0 top-0 size-7 text-sun" />
       </div>
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-7">
-          <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-ink-foreground/20 bg-ink-foreground/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest">
-            <Plane className="size-3.5 text-sun" />
-            {t.hero.badge}
-          </p>
-          <h1 className="animate-rise text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
-            {t.hero.title1} <span className="text-sun">{t.hero.title2}</span>
+          <p className="animate-rise text-xs font-semibold uppercase tracking-[0.3em] text-sun sm:text-sm">{t.hero.badge}</p>
+          <h1 className="animate-rise text-5xl font-medium leading-[1.05] sm:text-6xl lg:text-7xl">
+            {t.hero.title1} <span className="block italic text-sun">{t.hero.title2}</span>
           </h1>
           <p className="animate-rise max-w-xl text-lg text-ink-muted">{t.hero.text}</p>
           <div className="animate-rise flex flex-col gap-3 sm:flex-row">
             <Button
               asChild
-              className="h-14 rounded-full bg-sun px-7 text-base font-bold text-sun-foreground shadow-elegant hover:bg-sun/90"
+              className="h-14 rounded-full bg-sun px-8 text-base font-semibold text-sun-foreground shadow-elegant hover:bg-sun/90"
             >
               <Link to="/" hash="booking">
                 {t.hero.cta}
@@ -78,8 +75,8 @@ export function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-sm">
-          <div aria-hidden="true" className="absolute -inset-6 rounded-[3rem] bg-gradient-primary opacity-40 blur-3xl" />
-          <div className="relative aspect-[9/16] overflow-hidden rounded-[2.5rem] border border-ink-foreground/20 shadow-elegant">
+          <div aria-hidden="true" className="absolute -inset-8 rounded-[3rem] bg-gradient-primary opacity-25 blur-3xl" />
+          <div className="relative aspect-[9/16] overflow-hidden rounded-[2rem] border border-sun/25 shadow-elegant">
             <video
               ref={videoRef}
               className="size-full object-cover"
@@ -102,7 +99,7 @@ export function Hero() {
           </div>
           <a
             href={SITE.phoneHref}
-            className="animate-float absolute -left-3 top-10 flex items-center gap-3 rounded-2xl bg-card px-4 py-3 text-card-foreground shadow-card sm:-left-10"
+            className="animate-float absolute -left-3 top-10 flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-card-foreground shadow-card sm:-left-10"
           >
             <span className="inline-flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <Phone className="size-4" />

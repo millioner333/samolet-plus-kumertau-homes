@@ -51,4 +51,4 @@ Common findings:
 - Site text lives in `src/i18n/{ru,en,ba}.ts`, typed by the Russian dictionary; components read it through `useI18n()`. Why: all three languages stay complete at compile time.
 - Legal pages (`/privacy`, `/terms`) are written in Russian only inside their route files. Why: Russian is the legally binding text.
 - Public forms submit through server functions in `src/lib/requests.functions.ts` and insert with the admin client; tables have RLS on and no policies. Why: visitors must never read submissions.
-- Fonts are self-hosted via `@fontsource-variable/*`; do not load remote fonts. Why: no visitor data goes to third-party font hosts.
+- Fonts are self-hosted: woff2 files are Lovable assets (`src/assets/fonts`), declared with `@font-face` in `src/fonts.css`; no remote font hosts and no `@fontsource` CSS imports. Why: no visitor data goes to third-party font hosts, and package CSS font URLs 404 in the preview.

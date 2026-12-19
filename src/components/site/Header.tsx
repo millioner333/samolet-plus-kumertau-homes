@@ -17,16 +17,16 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:h-18 sm:px-6">
-        <Logo className="mr-auto" />
-        <nav className="hidden items-center gap-6 lg:flex">
+        <Logo className="mr-auto lg:mr-0" />
+        <nav className="mx-auto hidden items-center gap-7 lg:flex">
           {SECTIONS.map((id) => (
             <Link
               key={id}
               to="/"
               hash={id}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="text-[15px] font-medium text-foreground/85 transition-colors hover:text-primary"
             >
               {t.nav[id]}
             </Link>
