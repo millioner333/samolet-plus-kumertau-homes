@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Pause, Phone, Play, Plane } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -26,7 +25,10 @@ export function Hero() {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
-      void video.play().then(() => setPlaying(true));
+      video.play().then(
+        () => setPlaying(true),
+        () => setPlaying(false),
+      );
     } else {
       video.pause();
       setPlaying(false);
@@ -50,10 +52,10 @@ export function Hero() {
               asChild
               className="h-14 rounded-full bg-sun px-8 text-base font-semibold text-sun-foreground shadow-elegant hover:bg-sun/90"
             >
-              <Link to="/" hash="booking">
+              <a href={SITE.phoneHref}>
                 {t.hero.cta}
                 <ArrowRight />
-              </Link>
+              </a>
             </Button>
             <Button
               asChild
@@ -97,18 +99,6 @@ export function Hero() {
               {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
             </button>
           </div>
-          <a
-            href={SITE.phoneHref}
-            className="animate-float absolute -left-3 top-10 flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-card-foreground shadow-card sm:-left-10"
-          >
-            <span className="inline-flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <Phone className="size-4" />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-xs text-muted-foreground">{t.hero.call}</span>
-              <span className="block text-sm font-bold">{SITE.phoneDisplay}</span>
-            </span>
-          </a>
         </div>
       </div>
     </section>

@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
-import { Booking, Process, Services, WhyUs } from "@/components/site/Sections";
+import { Contacts, Process, Services, WhyUs } from "@/components/site/Sections";
 
 const TITLE = "Самолет Плюс Кумертау — агентство недвижимости";
 const DESCRIPTION =
@@ -32,7 +32,7 @@ function Index() {
         <Services />
         <WhyUs />
         <Process />
-        <Booking />
+        <Contacts />
       </main>
       <Footer />
     </>

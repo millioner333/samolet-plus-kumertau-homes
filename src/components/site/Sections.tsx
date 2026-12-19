@@ -19,8 +19,6 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
 import { SITE } from "@/lib/site";
 
-import { BookingForm } from "./BookingForm";
-
 const SERVICE_ICONS: LucideIcon[] = [KeyRound, Home, Landmark, Building2, FileCheck2, Calculator];
 const WHY_ICONS: LucideIcon[] = [Compass, Handshake, ShieldCheck, UserCheck];
 
@@ -102,19 +100,16 @@ export function Process() {
   );
 }
 
-export function Booking() {
+export function Contacts() {
   const { t } = useI18n();
   return (
-    <section id="booking" className="border-t border-border bg-ink bg-hero text-ink-foreground">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
+    <section id="contacts" className="border-t border-border bg-ink bg-hero text-ink-foreground">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-sun">{t.booking.eyebrow}</p>
-          <h2 className="mt-3 text-4xl font-medium sm:text-5xl">{t.booking.title}</h2>
-          <p className="mt-4 text-lg text-ink-muted">{t.booking.text}</p>
+          <h2 className="text-4xl font-medium sm:text-5xl">{t.contacts.title}</h2>
 
-          <div id="contacts" className="mt-10 space-y-5">
-            <h3 className="text-xl font-bold">{t.contacts.title}</h3>
-            <ul className="space-y-4">
+          <div className="mt-10 space-y-8">
+            <ul className="grid gap-8 md:grid-cols-3">
               <li className="flex items-start gap-4">
                 <Phone className="mt-1 size-5 shrink-0 text-sun" />
                 <div>
@@ -157,7 +152,6 @@ export function Booking() {
             </Button>
           </div>
         </div>
-        <BookingForm />
       </div>
     </section>
   );

@@ -51,7 +51,7 @@ export const en: Dict = {
     eyebrow: "How we work",
     title: "Four steps to the keys",
     steps: [
-      { title: "Request", text: "Leave a request or call — we will agree on a time." },
+      { title: "First contact", text: "Call us — we will agree on a convenient time to meet." },
       { title: "Consultation", text: "We discuss your goal, budget and timing at the office or by phone." },
       { title: "Selection and viewings", text: "We suggest options and arrange viewings." },
       { title: "Deal", text: "We prepare the documents and support you through registration." },
