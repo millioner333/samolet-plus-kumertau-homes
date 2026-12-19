@@ -10,10 +10,13 @@ export function Hero() {
   const { t } = useI18n();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [autoPlay, setAutoPlay] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setAutoPlay(true);
+    video.muted = true;
     video.play().then(
       () => setPlaying(true),
       () => setPlaying(false),
@@ -83,10 +86,13 @@ export function Hero() {
               className="size-full object-cover"
               poster={portrait.url}
               src="/videos/agent-portrait-smile.mp4"
+              autoPlay={autoPlay}
               muted
               loop
               playsInline
               preload="auto"
+              onPlaying={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
               aria-label={t.hero.photoAlt}
             />
             <button
