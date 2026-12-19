@@ -1,4 +1,4 @@
-import { ArrowRight, MapPin, Pause, Phone, Play, Plane } from "lucide-react";
+import { ArrowRight, MapPin, Phone, Plane } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import portrait from "@/assets/agent-portrait.jpg.asset.json";
@@ -9,7 +9,6 @@ import { SITE } from "@/lib/site";
 export function Hero() {
   const { t } = useI18n();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
   const [autoPlay, setAutoPlay] = useState(false);
 
   useEffect(() => {
@@ -17,25 +16,10 @@ export function Hero() {
     if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setAutoPlay(true);
     video.muted = true;
-    video.play().then(
-      () => setPlaying(true),
-      () => setPlaying(false),
-    );
+    video.play().catch(() => {
+      // Keep the portrait visible if the browser blocks automatic playback.
+    });
   }, []);
-
-  function toggle() {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().then(
-        () => setPlaying(true),
-        () => setPlaying(false),
-      );
-    } else {
-      video.pause();
-      setPlaying(false);
-    }
-  }
 
   return (
     <section className="relative overflow-hidden bg-background bg-hero text-foreground">
@@ -88,21 +72,10 @@ export function Hero() {
               src="/videos/agent-portrait-smile.mp4"
               autoPlay={autoPlay}
               muted
-              loop
               playsInline
               preload="auto"
-              onPlaying={() => setPlaying(true)}
-              onPause={() => setPlaying(false)}
               aria-label={t.hero.photoAlt}
             />
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={playing ? t.hero.pause : t.hero.play}
-              className="absolute bottom-4 right-4 inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-ink/70 text-ink-foreground backdrop-blur-sm transition-colors hover:bg-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sun"
-            >
-              {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
-            </button>
           </div>
         </div>
       </div>
