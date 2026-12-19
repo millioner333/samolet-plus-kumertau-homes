@@ -10,25 +10,31 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { CookieBanner } from "@/components/site/CookieBanner";
+import { CookieSettingsLink } from "@/components/site/Footer";
+import { Toaster } from "@/components/ui/sonner";
+import { I18nProvider, useI18n } from "@/i18n";
+import { consentDefaultsScript } from "@/lib/consent-defaults";
+
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
+  const { t } = useI18n();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
+        <h1 className="text-7xl font-bold text-primary">404</h1>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{t.notFound.title}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{t.notFound.text}</p>
+        <div className="mt-6 flex flex-col items-center gap-4">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            {t.notFound.home}
           </Link>
+          <CookieSettingsLink className="cursor-pointer text-sm text-muted-foreground underline underline-offset-4" />
         </div>
       </div>
     </div>
@@ -68,10 +74,14 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             Go home
           </a>
         </div>
+        <CookieSettingsLink className="mt-6 cursor-pointer text-sm text-muted-foreground underline underline-offset-4" />
       </div>
     </div>
   );
 }
+
+const SITE_TITLE = "Самолет Плюс Кумертау — агентство недвижимости";
+const SITE_DESCRIPTION = "Агентство недвижимости «Самолет Плюс» в Кумертау: покупка, продажа, ипотека и сопровождение сделок.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -81,21 +91,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
+      { name: "author", content: "Самолет Плюс Кумертау" },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    // Consent Mode defaults must run before any other script.
+    scripts: [{ children: consentDefaultsScript }
     ],
   }),
   shellComponent: RootShell,
@@ -106,12 +118,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <head>
         <HeadContent />
       </head>
       <body>
-        {children}
+        <I18nProvider>
+          <div id="app-content">{children}</div>
+          <CookieBanner />
+          <Toaster />
+        </I18nProvider>
         <Scripts />
       </body>
     </html>
