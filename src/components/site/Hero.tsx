@@ -1,7 +1,6 @@
-import { ArrowRight, MapPin, Pause, Phone, Play, Plane } from "lucide-react";
+import { ArrowRight, MapPin, Phone, Plane } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import portrait from "@/assets/agent-portrait.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
 import { SITE } from "@/lib/site";
@@ -10,7 +9,6 @@ export function Hero() {
   const { t } = useI18n();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [autoPlay, setAutoPlay] = useState(false);
-  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -21,17 +19,6 @@ export function Hero() {
       // Keep the portrait visible if the browser blocks automatic playback.
     });
   }, []);
-
-  function togglePlayback() {
-    const video = videoRef.current;
-    if (!video) return;
-    if (!video.paused) {
-      video.pause();
-      return;
-    }
-    if (video.ended) video.currentTime = 0;
-    video.play().catch(() => setPlaying(false));
-  }
 
   return (
     <section className="relative overflow-hidden bg-background bg-hero text-foreground">
@@ -77,30 +64,27 @@ export function Hero() {
         <div className="relative mx-auto w-full max-w-sm">
           <div aria-hidden="true" className="absolute -inset-8 rounded-[3rem] bg-gradient-primary opacity-25 blur-3xl" />
           <div className="relative aspect-[9/16] overflow-hidden rounded-[2rem] border border-sun/25 shadow-elegant">
+            <img
+              src="/videos/agent-portrait-loop.jpg"
+              alt=""
+              width={720}
+              height={1280}
+              loading="eager"
+              fetchPriority="high"
+              className="absolute inset-0 size-full object-cover"
+            />
             <video
               ref={videoRef}
-              className="size-full object-cover"
-              poster={portrait.url}
-              src="/videos/agent-portrait-smile.mp4"
+              className="relative size-full object-cover"
+              poster="/videos/agent-portrait-loop.jpg"
+              src="/videos/agent-portrait-loop.mp4"
               autoPlay={autoPlay}
               muted
+              loop
               playsInline
               preload="auto"
-              onPlaying={() => setPlaying(true)}
-              onPause={() => setPlaying(false)}
-              onEnded={() => setPlaying(false)}
               aria-label={t.hero.photoAlt}
             />
-            <Button
-              type="button"
-              size="icon"
-              onClick={togglePlayback}
-              aria-label={playing ? t.hero.pause : t.hero.play}
-              title={playing ? t.hero.pause : t.hero.play}
-              className="absolute bottom-4 right-4 size-12 rounded-full border border-sun/40 bg-ink/80 text-sun shadow-elegant backdrop-blur-sm hover:bg-ink hover:text-sun focus-visible:ring-sun"
-            >
-              {playing ? <Pause aria-hidden="true" className="size-5" /> : <Play aria-hidden="true" className="size-5" />}
-            </Button>
           </div>
         </div>
       </div>
